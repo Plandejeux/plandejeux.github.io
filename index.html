@@ -44,7 +44,7 @@ button{font:inherit;cursor:pointer}
 <div>
 <span class="stamp">1 jeu, 1 minute</span>
 <h1 style="margin-top:18px"><span class="big">Plan de</span><br><span class="big y">Jeux</span></h1>
-<p>La vidéo t’explique le jeu en une minute. Ici, tu as tout le reste : les âges, les règles complètes, l’installation, comment l’adapter à ton groupe, et la fiche à imprimer.</p>
+<p>La vidéo t’explique le jeu en une minute. Ici, tu as tout le reste : les âges, les règles complètes, l’installation, les objectifs, comment l’adapter à ton groupe, et la fiche à imprimer.</p>
 <div class="row"><a class="btn" href="#jeux">Voir les jeux</a><a class="btn alt" href="#comment">Comment ça marche</a></div>
 </div>
 <div class="pitch"><span class="stamp" style="background:#E8553D;color:#fff">À vous de jouer !</span>
@@ -166,6 +166,7 @@ button{font:inherit;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:40;background:var(--ye);color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:10px 18px;font-weight:700;display:none}
 .toast.on{display:block}
 </style>
+<style>.objs{display:flex;flex-wrap:wrap;gap:10px}.objs span{background:var(--ye);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:800;font-size:16px;box-shadow:0 3px 0 var(--ink)}</style>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="doc" id="doc"></div></div>
 <button class="wbtn" id="wbtn" aria-label="Ouvrir ma liste de jeux"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>Ma liste <b id="wn">0</b></button><div class="toast" id="toast"></div>
 
@@ -202,6 +203,7 @@ function render(){const L=D.filter(ok);
   count.textContent=L.length===D.length?'Tous les jeux':'Ta sélection';wcount();}
 function chips(id,key,set){const el=document.getElementById(id);el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;el.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset[key]);render();});}
 chips('fa','a',v=>fa=v);chips('fp','p',v=>fp=v);chips('fl','l',v=>fl=v);chips('fo','o',v=>fo=v);chips('fm','m',v=>fm=v);q.addEventListener('input',render);
+const OBL={courir:'Courir',strategie:'Stratégie',cooperation:'Coopération',communication:'Communication',memoire:'Mémoire',adresse:'Adresse · lancer',esquive:'Esquive',equilibre:'Équilibre · motricité'};
 const IC={ppl:'<svg width="26" height="26" viewBox="0 0 26 26"><g fill="#F4EFE4"><circle cx="7" cy="8" r="3.5"/><circle cx="13" cy="7" r="4"/><circle cx="19" cy="8" r="3.5"/><path d="M1 21a6 5 0 0 1 12 0zM7 21a6 6 0 0 1 12 0zM13 21a6 5 0 0 1 12 0z"/></g></svg>',
  clk:'<svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#F4EFE4"/><path d="M13 13V6M13 13l5 3" stroke="#18202A" stroke-width="3" stroke-linecap="round"/></svg>',
  loc:'<svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 24s8-8 8-13a8 8 0 0 0-16 0c0 5 8 13 8 13z" fill="#F4EFE4"/><circle cx="13" cy="11" r="3" fill="#18202A"/></svg>',
@@ -214,6 +216,7 @@ function open(id){const g=D.find(x=>x.id===id);if(!g)return close();lastFocus=do
 <div class="dimg"><img src="img/${g.id}_vignette.jpg" alt=""></div>
 <div class="facts"><div class="fact age"><span class="ic">${IC.age}</span><div><b>${g.ages[0]} à ${g.ages[1]} ans</b><small>âge conseillé</small></div></div>${g.facts.map((f,i)=>`<div class="fact"><span class="ic">${ics[i]||IC.dim}</span><div><b>${esc(f[0])}</b><small>${esc(f[1])}</small></div></div>`).join('')}</div>
 <div class="db">
+<section><h3>Les objectifs</h3><div class="objs">${g.ob.map(o=>`<span>${OBL[o]}</span>`).join('')}</div></section>
 <section><h3>Le matériel</h3>${lst(g.mat)}</section>
 <section><h3>L’installation</h3>${lst(g.inst)}</section>
 <section><h3>Les règles</h3><ol class="rules">${g.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>
