@@ -1,5 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plan de Jeux – Jeux pour animateurs expliqués en 1 minute, fiches PDF gratuites</title>
 <meta name="description" content="Des jeux collectifs et grands jeux expliqués en 1 minute pour les animateurs : règles, matériel, installation, objectifs et fiches PDF à imprimer. Un nouveau jeu chaque jour.">
 <link rel="canonical" href="https://plandejeux.fr/">
@@ -256,7 +259,7 @@ ${g.yt?`<div class="dvid"><iframe src="https://www.youtube-nocookie.com/embed/${
 </div>`;
   sheet.classList.add('on');document.body.style.overflow='hidden';sheet.scrollTop=0;doc.querySelector('.x').focus();}
 function close(){sheet.classList.remove('on');setTimeout(wcount);document.body.style.overflow='';if(location.hash.startsWith('#jeu-')||location.hash.startsWith('#liste'))history.replaceState(null,'',location.pathname+location.search+'#jeux');if(lastFocus)lastFocus.focus();}
-function route(){const h=location.hash;if(h.startsWith('#jeu-'))open(h.slice(5));else if(h.startsWith('#liste'))openList(h.startsWith('#liste=')?decodeURIComponent(h.slice(7)).split(',').filter(id=>D.some(g=>g.id===id)):null);else if(sheet.classList.contains('on'))close();}
+function route(){const h=location.hash;if(h.startsWith('#jeu-'))open(h.slice(5));else if(h.startsWith('#liste'))openList(h.startsWith('#liste=')?(()=>{try{return decodeURIComponent(h.slice(7))}catch(e){return ''}})().split(',').filter(id=>D.some(g=>g.id===id)):null);else if(sheet.classList.contains('on'))close();}
 addEventListener('hashchange',route);
 const wbtn=document.getElementById('wbtn'),wn=document.getElementById('wn'),toast=document.getElementById('toast');let tt=0;
 function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200);}
