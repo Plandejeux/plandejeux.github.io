@@ -106,6 +106,14 @@ button{font:inherit;cursor:pointer}
 .fs::after{content:"";position:absolute;right:16px;bottom:20px;width:9px;height:9px;border-right:3px solid var(--cr);border-bottom:3px solid var(--cr);transform:rotate(45deg);pointer-events:none}
 .fs.on select{background:var(--ye);color:var(--ink);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
 .fs.on::after{border-color:var(--ink)}
+.msel{appearance:none;width:100%;min-height:48px;font:inherit;font-weight:700;font-size:15px;padding:8px 34px 8px 12px;border:3px solid var(--nv3);border-radius:12px;background:var(--nv);color:var(--cr);cursor:pointer;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs.on .msel{background:var(--ye);color:var(--ink);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.mpan{position:absolute;top:calc(100% + 6px);right:0;z-index:30;width:min(300px,calc(100vw - 40px));background:var(--cr);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:0 6px 0 rgba(0,0,0,.35);padding:12px}
+.mpan p{margin:0 0 8px;font-size:13px;font-weight:500;color:#2C3442}
+.mpan label{display:flex;align-items:center;gap:10px;min-height:40px;font-weight:700;font-size:15px;cursor:pointer}
+.fs .mpan label span{font-family:Poppins,system-ui,sans-serif;letter-spacing:0;color:var(--ink);font-size:15px;font-weight:700}
+.mpan input{width:22px;height:22px;accent-color:var(--re);flex:none}
+.mok{display:block;width:100%;margin-top:8px;min-height:44px;font-family:Anton,sans-serif;letter-spacing:1px;font-size:17px;background:var(--ye);color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:0 3px 0 var(--ink);cursor:pointer}
 .fs select option{background:#fff;color:#18202A}
 .frow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .reset{background:none;border:0;color:var(--ye);font-weight:700;text-decoration:underline;cursor:pointer;font-size:15px;padding:8px}
@@ -131,7 +139,7 @@ button{font:inherit;cursor:pointer}
 <label class="fs"><span>ÂGE</span><select id="fa"><option value="all">Tous</option><option value="6-8">6-8 ans</option><option value="9-11">9-11 ans</option><option value="12-17">12-17 ans</option></select></label>
 <label class="fs"><span>PÉRIODE</span><select id="fp"><option value="all">Toutes</option></select></label>
 <label class="fs"><span>LIEU</span><select id="fl"><option value="all">Partout</option><option value="gymnase">Gymnase</option><option value="exterieur">Extérieur</option><option value="interieur">Salle</option></select></label>
-<label class="fs"><span>OBJECTIF</span><select id="fo"><option value="all">Tous</option><option value="courir">Courir</option><option value="strategie">Élaborer une stratégie</option><option value="cooperation">Coopérer</option><option value="communication">Communiquer</option><option value="memoire">Mémoriser</option><option value="adresse">Lancer et viser</option><option value="esquive">Esquiver</option><option value="equilibre">Garder l’équilibre</option></select></label>
+<div class="fs" id="fo"><span id="fo-l">OBJECTIFS</span><button type="button" class="msel" id="fo-b" aria-haspopup="true" aria-expanded="false" aria-labelledby="fo-l fo-b">Tous</button><div class="mpan" id="fo-p" hidden><p>Les jeux qui travaillent <b>tous</b> les objectifs cochés :</p><label><input type="checkbox" value="courir"><span>Courir</span></label><label><input type="checkbox" value="strategie"><span>Élaborer une stratégie</span></label><label><input type="checkbox" value="cooperation"><span>Coopérer</span></label><label><input type="checkbox" value="communication"><span>Communiquer</span></label><label><input type="checkbox" value="memoire"><span>Mémoriser</span></label><label><input type="checkbox" value="adresse"><span>Lancer et viser</span></label><label><input type="checkbox" value="esquive"><span>Esquiver</span></label><label><input type="checkbox" value="equilibre"><span>Garder l’équilibre</span></label><button type="button" class="mok" id="fo-ok">Valider</button></div></div>
 <label class="fs"><span>MATÉRIEL</span><select id="fm"><option value="all">Tout</option><option value="plots">Plots</option><option value="cerceaux">Cerceaux</option><option value="balles">Balles · ballons</option><option value="chasubles">Chasubles</option><option value="imprimer">Cartes à imprimer</option><option value="recup">Récup’ (caisses, gobelets…)</option></select></label>
 </div>
 <div class="frow"><button class="chip" id="onlyfav" aria-pressed="false">♥ Seulement mes favoris</button><button class="reset" id="freset" hidden>Effacer les filtres</button></div>
@@ -232,7 +240,7 @@ const D0=[{"yt": "1Zw_rKNOreU", "id": "puz", "title": "Le Puzzle géant", "tag":
 const D=D0.filter(g=>!g.pub||Date.parse(g.pub)<=Date.now()).sort((a,b)=>(b.pub?Date.parse(b.pub):0)-(a.pub?Date.parse(a.pub):0));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid'),q=document.getElementById('q'),count=document.getElementById('count');
-let fa='all',fl='all',fp='all',fo='all',fm='all',onlyFav=false;
+let fa='all',fl='all',fp='all',fo=[],fm='all',onlyFav=false;
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>';
 let FAV=[];try{FAV=JSON.parse(localStorage.getItem('pdj_fav')||'[]').filter(id=>D.some(g=>g.id===id));}catch(e){}
 const isFav=id=>FAV.includes(id);
@@ -241,7 +249,7 @@ function favBtn(g){return `<button class="fav" data-fav="${g.id}" aria-pressed="
 const PERN={annee:'Toute l’année',noel:'Noël',hiver:'Hiver',halloween:'Halloween',paques:'Pâques',ete:'Été',rentree:'Rentrée',carnaval:'Carnaval'};const PORD=['annee','rentree','halloween','noel','hiver','carnaval','paques','ete'];
 {const el=document.getElementById('fp');const ps=PORD.filter(p=>D.some(g=>g.per.includes(p)));el.insertAdjacentHTML('beforeend',ps.map(p=>`<option value="${p}">${PERN[p]}</option>`).join(''));}const band={'6-8':[6,8],'9-11':[9,11],'12-17':[12,17]};
 const PC=['#E8553D','#3A86FF','#FFC83D','#2BB673','#8E44AD'];
-function ok(g){if(fa!=='all'){const [a,b]=band[fa];if(g.ages[1]<a||g.ages[0]>b)return false;}if(fl!=='all'&&!g.lieu.includes(fl))return false;if(fp!=='all'&&!g.per.includes(fp))return false;if(onlyFav&&!isFav(g.id))return false;if(fo!=='all'&&!g.ob.includes(fo))return false;if(fm!=='all'&&!g.mt.includes(fm))return false;
+function ok(g){if(fa!=='all'){const [a,b]=band[fa];if(g.ages[1]<a||g.ages[0]>b)return false;}if(fl!=='all'&&!g.lieu.includes(fl))return false;if(fp!=='all'&&!g.per.includes(fp))return false;if(onlyFav&&!isFav(g.id))return false;if(fo.length&&!fo.every(o=>g.ob.includes(o)))return false;if(fm!=='all'&&!g.mt.includes(fm))return false;
   const s=q.value.trim().toLowerCase();if(s&&!(g.title+' '+g.tag+' '+g.mat.join(' ')).toLowerCase().includes(s))return false;return true;}
 function render(){const L=D.filter(ok);
   grid.innerHTML=L.length?L.map((g,i)=>`<article class="tile">
@@ -250,10 +258,18 @@ function render(){const L=D.filter(ok);
 <div class="meta">${g.per.includes('annee')?'':g.per.map(p=>`<i style="background:#FFC83D;border-color:#18202A">${PERN[p]}</i>`).join('')}<i>${esc(g.facts[0][0])} joueurs</i><i>${esc(g.facts[1][0])}</i><i>${esc(g.facts[2][0])}</i></div>
 <div class="act"><a class="btn" href="#jeu-${g.id}">La fiche</a><a class="btn alt dl" href="pdf/${g.pdf}" target="_blank" rel="noopener" data-file="${g.pdf}">PDF</a></div></div></article>`).join(''):(onlyFav&&!FAV.length?'<div class="empty">Ta liste est vide. Appuie sur le cœur d’un jeu pour l’ajouter.</div>':'<div class="empty">Aucun jeu ne correspond. Essaie un autre filtre.</div>');
   count.textContent=L.length===D.length?'Tous les jeux':'Ta sélection';wcount();}
-function fsync(){let any=false;['fa','fp','fl','fo','fm'].forEach(id=>{const el=document.getElementById(id);const on=el.value!=='all';el.parentNode.classList.toggle('on',on);any=any||on;});document.getElementById('freset').hidden=!any;}
+function fsync(){let any=fo.length>0;const ob=document.getElementById('fo');ob.classList.toggle('on',any);document.getElementById('fo-b').textContent=!fo.length?'Tous':fo.length===1?OBL[fo[0]]:OBL[fo[0]]+' + '+(fo.length-1);['fa','fp','fl','fm'].forEach(id=>{const el=document.getElementById(id);const on=el.value!=='all';el.parentNode.classList.toggle('on',on);any=any||on;});document.getElementById('freset').hidden=!any;}
 function sel(id,set){const el=document.getElementById(id);el.addEventListener('change',()=>{set(el.value);fsync();render();});}
-sel('fa',v=>fa=v);sel('fp',v=>fp=v);sel('fl',v=>fl=v);sel('fo',v=>fo=v);sel('fm',v=>fm=v);
-document.getElementById('freset').addEventListener('click',()=>{fa=fp=fl=fo=fm='all';['fa','fp','fl','fo','fm'].forEach(id=>document.getElementById(id).value='all');fsync();render();});q.addEventListener('input',render);
+sel('fa',v=>fa=v);sel('fp',v=>fp=v);sel('fl',v=>fl=v);sel('fm',v=>fm=v);
+
+(function(){const b=document.getElementById('fo-b'),p=document.getElementById('fo-p'),w=document.getElementById('fo');
+function shut(){p.hidden=true;b.setAttribute('aria-expanded','false');}
+b.addEventListener('click',e=>{e.stopPropagation();p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));});
+p.addEventListener('change',()=>{fo=[...p.querySelectorAll('input:checked')].map(c=>c.value);fsync();render();});
+document.getElementById('fo-ok').addEventListener('click',()=>{shut();b.focus();});
+document.addEventListener('click',e=>{if(!p.hidden&&!w.contains(e.target))shut();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){shut();b.focus();}});})();
+document.getElementById('freset').addEventListener('click',()=>{fa=fp=fl=fm='all';fo=[];['fa','fp','fl','fm'].forEach(id=>document.getElementById(id).value='all');document.querySelectorAll('#fo-p input').forEach(c=>c.checked=false);fsync();render();});q.addEventListener('input',render);
 const OBL={courir:'Courir',strategie:'Élaborer une stratégie',cooperation:'Coopérer',communication:'Communiquer',memoire:'Mémoriser',adresse:'Lancer et viser',esquive:'Esquiver',equilibre:'Garder l’équilibre'};
 const IC={ppl:'<svg width="26" height="26" viewBox="0 0 26 26"><g fill="#F4EFE4"><circle cx="7" cy="8" r="3.5"/><circle cx="13" cy="7" r="4"/><circle cx="19" cy="8" r="3.5"/><path d="M1 21a6 5 0 0 1 12 0zM7 21a6 6 0 0 1 12 0zM13 21a6 5 0 0 1 12 0z"/></g></svg>',
  clk:'<svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#F4EFE4"/><path d="M13 13V6M13 13l5 3" stroke="#18202A" stroke-width="3" stroke-linecap="round"/></svg>',
