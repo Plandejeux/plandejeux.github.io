@@ -102,7 +102,7 @@ button{font:inherit;cursor:pointer}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
 .fs{display:flex;flex-direction:column;gap:5px;position:relative}
 .fs span{font-family:Anton,sans-serif;letter-spacing:2px;color:var(--ye);font-size:14px}
-.fs select{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;font:inherit;font-weight:700;font-size:15px;padding:8px 40px 8px 14px;border:3px solid var(--nv3);border-radius:12px;background:var(--nv);color:var(--cr);cursor:pointer;text-overflow:ellipsis}
+.fs select{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;font:inherit;font-weight:700;font-size:15px;padding:8px 34px 8px 12px;border:3px solid var(--nv3);border-radius:12px;background:var(--nv);color:var(--cr);cursor:pointer;text-overflow:ellipsis}
 .fs::after{content:"";position:absolute;right:16px;bottom:20px;width:9px;height:9px;border-right:3px solid var(--cr);border-bottom:3px solid var(--cr);transform:rotate(45deg);pointer-events:none}
 .fs.on select{background:var(--ye);color:var(--ink);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
 .fs.on::after{border-color:var(--ink)}
@@ -128,11 +128,11 @@ button{font:inherit;cursor:pointer}
 <div class="tools">
 <input class="search" id="q" type="search" placeholder="Chercher un jeu (bourse, relais, cerceaux…)" aria-label="Chercher un jeu">
 <div class="fgrid">
-<label class="fs"><span>ÂGE</span><select id="fa"><option value="all">Tous les âges</option><option value="6-8">6-8 ans</option><option value="9-11">9-11 ans</option><option value="12-17">12-17 ans</option></select></label>
-<label class="fs"><span>PÉRIODE</span><select id="fp"><option value="all">Toutes les périodes</option></select></label>
+<label class="fs"><span>ÂGE</span><select id="fa"><option value="all">Tous</option><option value="6-8">6-8 ans</option><option value="9-11">9-11 ans</option><option value="12-17">12-17 ans</option></select></label>
+<label class="fs"><span>PÉRIODE</span><select id="fp"><option value="all">Toutes</option></select></label>
 <label class="fs"><span>LIEU</span><select id="fl"><option value="all">Partout</option><option value="gymnase">Gymnase</option><option value="exterieur">Extérieur</option><option value="interieur">Salle</option></select></label>
-<label class="fs"><span>OBJECTIF</span><select id="fo"><option value="all">Tous les objectifs</option><option value="courir">Courir</option><option value="strategie">Élaborer une stratégie</option><option value="cooperation">Coopérer</option><option value="communication">Communiquer</option><option value="memoire">Mémoriser</option><option value="adresse">Lancer et viser</option><option value="esquive">Esquiver</option><option value="equilibre">Garder l’équilibre</option></select></label>
-<label class="fs"><span>MATÉRIEL</span><select id="fm"><option value="all">Tout le matériel</option><option value="plots">Plots</option><option value="cerceaux">Cerceaux</option><option value="balles">Balles · ballons</option><option value="chasubles">Chasubles</option><option value="imprimer">Cartes à imprimer</option><option value="recup">Récup’ (caisses, gobelets…)</option></select></label>
+<label class="fs"><span>OBJECTIF</span><select id="fo"><option value="all">Tous</option><option value="courir">Courir</option><option value="strategie">Élaborer une stratégie</option><option value="cooperation">Coopérer</option><option value="communication">Communiquer</option><option value="memoire">Mémoriser</option><option value="adresse">Lancer et viser</option><option value="esquive">Esquiver</option><option value="equilibre">Garder l’équilibre</option></select></label>
+<label class="fs"><span>MATÉRIEL</span><select id="fm"><option value="all">Tout</option><option value="plots">Plots</option><option value="cerceaux">Cerceaux</option><option value="balles">Balles · ballons</option><option value="chasubles">Chasubles</option><option value="imprimer">Cartes à imprimer</option><option value="recup">Récup’ (caisses, gobelets…)</option></select></label>
 </div>
 <div class="frow"><button class="chip" id="onlyfav" aria-pressed="false">♥ Seulement mes favoris</button><button class="reset" id="freset" hidden>Effacer les filtres</button></div>
 </div>
