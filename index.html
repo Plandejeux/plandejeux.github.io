@@ -99,6 +99,16 @@ button{font:inherit;cursor:pointer}
 .chips span{font-family:Anton,sans-serif;letter-spacing:2px;color:var(--ye);width:78px}
 .chip{min-height:42px;padding:6px 16px;border-radius:12px;border:3px solid var(--nv3);background:var(--nv);color:var(--cr);font-weight:700}
 .chip[aria-pressed=true]{background:var(--ye);color:var(--ink);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.fs{display:flex;flex-direction:column;gap:5px;position:relative}
+.fs span{font-family:Anton,sans-serif;letter-spacing:2px;color:var(--ye);font-size:14px}
+.fs select{appearance:none;-webkit-appearance:none;width:100%;min-height:48px;font:inherit;font-weight:700;font-size:15px;padding:8px 40px 8px 14px;border:3px solid var(--nv3);border-radius:12px;background:var(--nv);color:var(--cr);cursor:pointer;text-overflow:ellipsis}
+.fs::after{content:"";position:absolute;right:16px;bottom:20px;width:9px;height:9px;border-right:3px solid var(--cr);border-bottom:3px solid var(--cr);transform:rotate(45deg);pointer-events:none}
+.fs.on select{background:var(--ye);color:var(--ink);border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.fs.on::after{border-color:var(--ink)}
+.fs select option{background:#fff;color:#18202A}
+.frow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.reset{background:none;border:0;color:var(--ye);font-weight:700;text-decoration:underline;cursor:pointer;font-size:15px;padding:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:26px}
 .tile{background:var(--cr);color:var(--ink);border:5px solid var(--ink);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 0 rgba(0,0,0,.35);transition:transform .15s}
 .tile:hover{transform:translateY(-4px) rotate(-.5deg)}
@@ -117,12 +127,14 @@ button{font:inherit;cursor:pointer}
 <div class="head"><h2><span class="big">Les </span><span class="big y">jeux</span></h2><span class="stamp" id="count" style="transform:rotate(3deg)"></span></div>
 <div class="tools">
 <input class="search" id="q" type="search" placeholder="Chercher un jeu (bourse, relais, cerceaux…)" aria-label="Chercher un jeu">
-<div class="chips" id="fa"><span>ÂGE</span><button class="chip" data-a="all" aria-pressed="true">Tous</button><button class="chip" data-a="6-8" aria-pressed="false">6-8 ans</button><button class="chip" data-a="9-11" aria-pressed="false">9-11 ans</button><button class="chip" data-a="12-17" aria-pressed="false">12-17 ans</button></div>
-<div class="chips" id="fp"><span>PÉRIODE</span></div>
-<div class="chips" id="fl"><span>LIEU</span><button class="chip" data-l="all" aria-pressed="true">Partout</button><button class="chip" data-l="gymnase" aria-pressed="false">Gymnase</button><button class="chip" data-l="exterieur" aria-pressed="false">Extérieur</button><button class="chip" data-l="interieur" aria-pressed="false">Salle</button></div>
-<div class="chips" id="fo"><span>OBJECTIF</span><button class="chip" data-o="all" aria-pressed="true">Tous</button><button class="chip" data-o="courir" aria-pressed="false">Courir</button><button class="chip" data-o="strategie" aria-pressed="false">Élaborer une stratégie</button><button class="chip" data-o="cooperation" aria-pressed="false">Coopérer</button><button class="chip" data-o="communication" aria-pressed="false">Communiquer</button><button class="chip" data-o="memoire" aria-pressed="false">Mémoriser</button><button class="chip" data-o="adresse" aria-pressed="false">Lancer et viser</button><button class="chip" data-o="esquive" aria-pressed="false">Esquiver</button><button class="chip" data-o="equilibre" aria-pressed="false">Garder l’équilibre</button></div>
-<div class="chips" id="fm"><span>MATÉRIEL</span><button class="chip" data-m="all" aria-pressed="true">Tout</button><button class="chip" data-m="plots" aria-pressed="false">Plots</button><button class="chip" data-m="cerceaux" aria-pressed="false">Cerceaux</button><button class="chip" data-m="balles" aria-pressed="false">Balles · ballons</button><button class="chip" data-m="chasubles" aria-pressed="false">Chasubles</button><button class="chip" data-m="imprimer" aria-pressed="false">Cartes à imprimer</button><button class="chip" data-m="recup" aria-pressed="false">Récup’ (caisses, gobelets…)</button></div>
-<div class="chips" id="ff"><span>LISTE</span><button class="chip" id="onlyfav" aria-pressed="false">♥ Seulement mes favoris</button></div>
+<div class="fgrid">
+<label class="fs"><span>ÂGE</span><select id="fa"><option value="all">Tous les âges</option><option value="6-8">6-8 ans</option><option value="9-11">9-11 ans</option><option value="12-17">12-17 ans</option></select></label>
+<label class="fs"><span>PÉRIODE</span><select id="fp"><option value="all">Toutes les périodes</option></select></label>
+<label class="fs"><span>LIEU</span><select id="fl"><option value="all">Partout</option><option value="gymnase">Gymnase</option><option value="exterieur">Extérieur</option><option value="interieur">Salle</option></select></label>
+<label class="fs"><span>OBJECTIF</span><select id="fo"><option value="all">Tous les objectifs</option><option value="courir">Courir</option><option value="strategie">Élaborer une stratégie</option><option value="cooperation">Coopérer</option><option value="communication">Communiquer</option><option value="memoire">Mémoriser</option><option value="adresse">Lancer et viser</option><option value="esquive">Esquiver</option><option value="equilibre">Garder l’équilibre</option></select></label>
+<label class="fs"><span>MATÉRIEL</span><select id="fm"><option value="all">Tout le matériel</option><option value="plots">Plots</option><option value="cerceaux">Cerceaux</option><option value="balles">Balles · ballons</option><option value="chasubles">Chasubles</option><option value="imprimer">Cartes à imprimer</option><option value="recup">Récup’ (caisses, gobelets…)</option></select></label>
+</div>
+<div class="frow"><button class="chip" id="onlyfav" aria-pressed="false">♥ Seulement mes favoris</button><button class="reset" id="freset" hidden>Effacer les filtres</button></div>
 </div>
 <div class="grid" id="grid"></div>
 </div></main>
@@ -225,7 +237,7 @@ const isFav=id=>FAV.includes(id);
 function saveFav(){try{localStorage.setItem('pdj_fav',JSON.stringify(FAV));}catch(e){}}
 function favBtn(g){return `<button class="fav" data-fav="${g.id}" aria-pressed="${isFav(g.id)}" aria-label="${isFav(g.id)?'Retirer de ma liste':'Ajouter à ma liste'} : ${esc(g.title)}">${HEART}</button>`;}
 const PERN={annee:'Toute l’année',noel:'Noël',hiver:'Hiver',halloween:'Halloween',paques:'Pâques',ete:'Été',rentree:'Rentrée',carnaval:'Carnaval'};const PORD=['annee','rentree','halloween','noel','hiver','carnaval','paques','ete'];
-{const el=document.getElementById('fp');const ps=PORD.filter(p=>D.some(g=>g.per.includes(p)));el.insertAdjacentHTML('beforeend','<button class="chip" data-p="all" aria-pressed="true">Toutes</button>'+ps.map(p=>`<button class="chip" data-p="${p}" aria-pressed="false">${PERN[p]}</button>`).join(''));}const band={'6-8':[6,8],'9-11':[9,11],'12-17':[12,17]};
+{const el=document.getElementById('fp');const ps=PORD.filter(p=>D.some(g=>g.per.includes(p)));el.insertAdjacentHTML('beforeend',ps.map(p=>`<option value="${p}">${PERN[p]}</option>`).join(''));}const band={'6-8':[6,8],'9-11':[9,11],'12-17':[12,17]};
 const PC=['#E8553D','#3A86FF','#FFC83D','#2BB673','#8E44AD'];
 function ok(g){if(fa!=='all'){const [a,b]=band[fa];if(g.ages[1]<a||g.ages[0]>b)return false;}if(fl!=='all'&&!g.lieu.includes(fl))return false;if(fp!=='all'&&!g.per.includes(fp))return false;if(onlyFav&&!isFav(g.id))return false;if(fo!=='all'&&!g.ob.includes(fo))return false;if(fm!=='all'&&!g.mt.includes(fm))return false;
   const s=q.value.trim().toLowerCase();if(s&&!(g.title+' '+g.tag+' '+g.mat.join(' ')).toLowerCase().includes(s))return false;return true;}
@@ -236,8 +248,10 @@ function render(){const L=D.filter(ok);
 <div class="meta">${g.per.includes('annee')?'':g.per.map(p=>`<i style="background:#FFC83D;border-color:#18202A">${PERN[p]}</i>`).join('')}<i>${esc(g.facts[0][0])} joueurs</i><i>${esc(g.facts[1][0])}</i><i>${esc(g.facts[2][0])}</i></div>
 <div class="act"><a class="btn" href="#jeu-${g.id}">La fiche</a><a class="btn alt dl" href="pdf/${g.pdf}" target="_blank" rel="noopener" data-file="${g.pdf}">PDF</a></div></div></article>`).join(''):(onlyFav&&!FAV.length?'<div class="empty">Ta liste est vide. Appuie sur le cœur d’un jeu pour l’ajouter.</div>':'<div class="empty">Aucun jeu ne correspond. Essaie un autre filtre.</div>');
   count.textContent=L.length===D.length?'Tous les jeux':'Ta sélection';wcount();}
-function chips(id,key,set){const el=document.getElementById(id);el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;el.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset[key]);render();});}
-chips('fa','a',v=>fa=v);chips('fp','p',v=>fp=v);chips('fl','l',v=>fl=v);chips('fo','o',v=>fo=v);chips('fm','m',v=>fm=v);q.addEventListener('input',render);
+function fsync(){let any=false;['fa','fp','fl','fo','fm'].forEach(id=>{const el=document.getElementById(id);const on=el.value!=='all';el.parentNode.classList.toggle('on',on);any=any||on;});document.getElementById('freset').hidden=!any;}
+function sel(id,set){const el=document.getElementById(id);el.addEventListener('change',()=>{set(el.value);fsync();render();});}
+sel('fa',v=>fa=v);sel('fp',v=>fp=v);sel('fl',v=>fl=v);sel('fo',v=>fo=v);sel('fm',v=>fm=v);
+document.getElementById('freset').addEventListener('click',()=>{fa=fp=fl=fo=fm='all';['fa','fp','fl','fo','fm'].forEach(id=>document.getElementById(id).value='all');fsync();render();});q.addEventListener('input',render);
 const OBL={courir:'Courir',strategie:'Élaborer une stratégie',cooperation:'Coopérer',communication:'Communiquer',memoire:'Mémoriser',adresse:'Lancer et viser',esquive:'Esquiver',equilibre:'Garder l’équilibre'};
 const IC={ppl:'<svg width="26" height="26" viewBox="0 0 26 26"><g fill="#F4EFE4"><circle cx="7" cy="8" r="3.5"/><circle cx="13" cy="7" r="4"/><circle cx="19" cy="8" r="3.5"/><path d="M1 21a6 5 0 0 1 12 0zM7 21a6 6 0 0 1 12 0zM13 21a6 5 0 0 1 12 0z"/></g></svg>',
  clk:'<svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="#F4EFE4"/><path d="M13 13V6M13 13l5 3" stroke="#18202A" stroke-width="3" stroke-linecap="round"/></svg>',
