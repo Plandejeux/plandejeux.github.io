@@ -47,6 +47,9 @@ button{font:inherit;cursor:pointer}
 .hero .row{display:flex;flex-wrap:wrap;gap:14px}
 .pitch{position:relative;background:var(--gr);border:6px solid var(--ink);border-radius:26px;box-shadow:0 12px 0 rgba(0,0,0,.35);transform:rotate(1.5deg)}
 .pitch svg{display:block;width:100%;height:auto}
+.hvid{position:relative;justify-self:center;width:min(100%,320px);background:var(--ink);border:6px solid var(--ink);border-radius:30px;box-shadow:0 12px 0 rgba(0,0,0,.35);transform:rotate(1.5deg);overflow:visible}
+.hvid iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:24px;background:#000}
+.hvid .stamp{position:absolute;left:-18px;top:-22px;font-size:20px;z-index:2}
 .pitch .stamp{position:absolute;left:-14px;top:-20px;font-size:22px}
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.pitch{max-width:520px}}
 @media(max-width:520px){.nav nav{display:none}}
@@ -60,18 +63,7 @@ button{font:inherit;cursor:pointer}
 <p>La vidéo t’explique le jeu en une minute. Ici, tu as tout le reste : les âges, les règles complètes, l’installation, les objectifs, comment l’adapter à ton groupe, et la fiche à imprimer.</p>
 <div class="row"><a class="btn" href="#jeux">Voir les jeux</a><a class="btn alt" href="#comment">Comment ça marche</a></div>
 </div>
-<div class="pitch"><span class="stamp" style="background:#E8553D;color:#fff">À vous de jouer !</span>
-<svg viewBox="0 0 520 380" role="img" aria-label="Terrain vu du dessus avec des pions">
-<g fill="none" stroke="#EAF2E6" stroke-width="4" opacity=".9"><rect x="18" y="18" width="484" height="344" rx="8"/><line x1="260" y1="18" x2="260" y2="362"/><circle cx="260" cy="190" r="54"/><rect x="18" y="120" width="60" height="140"/><rect x="442" y="120" width="60" height="140"/></g>
-<g stroke="#FFC83D" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="12 10"><path d="M120 110 Q200 60 300 130"/><path d="M130 280 Q230 330 330 250"/></g>
-<path d="M300 130l-16-3M300 130l-5-15" stroke="#FFC83D" stroke-width="5" stroke-linecap="round"/>
-<g><polygon points="250,300 262,276 274,300" fill="#F28C28" stroke="#18202A" stroke-width="3"/><polygon points="380,80 392,56 404,80" fill="#F28C28" stroke="#18202A" stroke-width="3"/></g>
-<g stroke="rgba(0,0,0,.4)" stroke-width="4">
-<circle cx="110" cy="115" r="18" fill="#E8553D"/><circle cx="120" cy="280" r="18" fill="#E8553D"/><circle cx="190" cy="190" r="18" fill="#E8553D"/>
-<circle cx="340" cy="140" r="18" fill="#3A86FF"/><circle cx="350" cy="250" r="18" fill="#3A86FF"/><circle cx="420" cy="190" r="18" fill="#3A86FF"/></g>
-<g fill="rgba(255,255,255,.7)"><circle cx="104" cy="109" r="5"/><circle cx="114" cy="274" r="5"/><circle cx="184" cy="184" r="5"/><circle cx="334" cy="134" r="5"/><circle cx="344" cy="244" r="5"/><circle cx="414" cy="184" r="5"/></g>
-<circle cx="300" cy="190" r="11" fill="#fff" stroke="#18202A" stroke-width="3"/>
-</svg></div>
+<div class="hvid"><span class="stamp" style="background:#E8553D;color:#fff">Le concept en 20 s</span><iframe src="https://www.youtube-nocookie.com/embed/uEN34vrIR4w?rel=0&amp;playsinline=1" title="Plan de Jeux : le concept en vidéo" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 </section>
 </header>
 
