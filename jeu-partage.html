@@ -84,7 +84,7 @@ footer a{color:var(--ye)}
 <p class="lead">Tu as un jeu qui marche à tous les coups avec ton groupe ? Propose-le. Chaque semaine, un jeu partagé par un abonné devient une vidéo Plan de Jeux, avec ton nom ou ton pseudo si tu le souhaites.</p>
 
 <ol class="steps">
-<li><b>1</b><div><h3>TU PROPOSES</h3><p>Tu remplis la fiche de ton jeu : règles, matériel, installation.</p></div></li>
+<li><b>1</b><div><h3>TU PROPOSES</h3><p>Tu expliques ton jeu en quelques lignes. 5 minutes suffisent.</p></div></li>
 <li><b>2</b><div><h3>ON CHOISIT</h3><p>Chaque semaine, un jeu est sélectionné.</p></div></li>
 <li><b>3</b><div><h3>TU ES CRÉDITÉ</h3><p>Ton jeu passe en vidéo et sur le site, avec ton nom, ton pseudo… ou rien du tout : c’est toi qui choisis.</p></div></li>
 </ol>
@@ -99,35 +99,23 @@ footer a{color:var(--ye)}
 <p id="lockinfo" class="help" hidden>Formulaire pas encore ouvert.</p>
 <fieldset id="fs">
 <legend>TON JEU</legend>
+<p class="help" style="margin-top:-4px">5 minutes suffisent. Écris comme tu l’expliquerais à un collègue, on s’occupe de la mise en forme.</p>
 <label class="f" for="titre">Nom du jeu</label>
 <input type="text" id="titre" name="titre" maxlength="60" required placeholder="Ex. La Bataille des drapeaux">
-<label class="f" for="pitch">Le jeu en une phrase <small>(ce qui donne envie d’y jouer)</small></label>
-<input type="text" id="pitch" name="pitch" maxlength="140" required>
-<div class="three">
-<div><label class="f" for="amin">Âge min.</label><input type="number" id="amin" name="age_min" min="3" max="99" inputmode="numeric"></div>
-<div><label class="f" for="amax">Âge max.</label><input type="number" id="amax" name="age_max" min="3" max="99" inputmode="numeric"></div>
-<div><label class="f" for="nb">Joueurs</label><input type="text" id="nb" name="joueurs" placeholder="Ex. 12 à 30"></div>
-</div>
+<label class="f" for="regles">Explique ton jeu <small>(le but, comment on joue, comment on gagne)</small></label>
+<textarea id="regles" name="regles" required style="min-height:170px" placeholder="Ex. Deux équipes, chacune protège son drapeau. Le but est de ramener celui de l’autre équipe…"></textarea>
+<label class="f" for="mat">Matériel</label>
+<input type="text" id="mat" name="materiel" placeholder="Ex. 20 plots, 2 foulards, des chasubles">
 <div class="two">
-<div><label class="f" for="duree">Durée</label><input type="text" id="duree" name="duree" placeholder="Ex. 30 min"></div>
-<div><label class="f" for="per">Période</label><select id="per" name="periode"><option value="">Toute l’année</option><option>Hiver / Noël</option><option>Été</option><option>Halloween</option><option>Pâques</option><option>Rentrée</option></select></div>
+<div><label class="f" for="age">Âges <small>(facultatif)</small></label><input type="text" id="age" name="ages" placeholder="Ex. 8-14 ans"></div>
+<div><label class="f" for="nb">Nombre de joueurs <small>(facultatif)</small></label><input type="text" id="nb" name="joueurs" placeholder="Ex. 16 à 30"></div>
 </div>
-<label class="f">Lieu</label>
-<div class="chips"><label><input type="checkbox" name="lieu" value="gymnase">Gymnase</label><label><input type="checkbox" name="lieu" value="exterieur">Extérieur</label><label><input type="checkbox" name="lieu" value="interieur">Salle</label><label><input type="checkbox" name="lieu" value="bois">Bois / forêt</label></div>
-<label class="f" for="mat">Matériel <small>(un élément par ligne)</small></label>
-<textarea id="mat" name="materiel" placeholder="20 plots&#10;4 cerceaux&#10;Des chasubles"></textarea>
-<label class="f" for="inst">Installation <small>(comment préparer le terrain)</small></label>
-<textarea id="inst" name="installation"></textarea>
-<label class="f" for="regles">Règles</label>
-<textarea id="regles" name="regles" required style="min-height:160px" placeholder="Le but du jeu, comment on joue, comment on gagne…"></textarea>
-<label class="f">Objectifs <small>(ce que le jeu travaille)</small></label>
+<label class="f">Où on y joue ? <small>(facultatif)</small></label>
+<div class="chips"><label><input type="checkbox" name="lieu" value="gymnase">Gymnase</label><label><input type="checkbox" name="lieu" value="exterieur">Extérieur</label><label><input type="checkbox" name="lieu" value="interieur">Salle</label><label><input type="checkbox" name="lieu" value="bois">Bois</label></div>
+<label class="f">Ce que ça travaille <small>(facultatif)</small></label>
 <div class="chips"><label><input type="checkbox" name="objectifs" value="courir">Courir</label><label><input type="checkbox" name="objectifs" value="strategie">Élaborer une stratégie</label><label><input type="checkbox" name="objectifs" value="cooperation">Coopérer</label><label><input type="checkbox" name="objectifs" value="communication">Communiquer</label><label><input type="checkbox" name="objectifs" value="memoire">Mémoriser</label><label><input type="checkbox" name="objectifs" value="adresse">Lancer et viser</label><label><input type="checkbox" name="objectifs" value="esquive">Esquiver</label><label><input type="checkbox" name="objectifs" value="equilibre">Garder l’équilibre</label></div>
-<label class="f" for="obj2">Autre objectif <small>(un verbe à l’infinitif, ex. « Réagir »)</small></label>
-<input type="text" id="obj2" name="objectif_autre" maxlength="40">
-<label class="f" for="var">Variantes et adaptations <small>(plus jeunes, plus grands, petit groupe…)</small></label>
-<textarea id="var" name="variantes"></textarea>
-<label class="f" for="secu">Points de sécurité</label>
-<textarea id="secu" name="securite" style="min-height:80px"></textarea>
+<label class="f" for="plus">Un conseil en plus ? <small>(variante, sécurité… facultatif)</small></label>
+<input type="text" id="plus" name="conseil">
 </fieldset>
 
 <fieldset>
@@ -141,7 +129,7 @@ footer a{color:var(--ye)}
 </div>
 <div class="two">
 <div><label class="f" for="pseudo">Ton pseudo ou ton prénom</label><input type="text" id="pseudo" name="pseudo" maxlength="40" placeholder="@toncompte"></div>
-<div><label class="f" for="struct">Ta structure <small>(facultatif)</small></label><input type="text" id="struct" name="structure" maxlength="60" placeholder="Ex. Centre de loisirs de …"></div>
+<div><label class="f" for="struct">Ta structure <small>(facultatif)</small></label><input type="text" id="struct" name="structure" maxlength="60" placeholder="Ex. Accueil de loisirs, école, club…"></div>
 </div>
 <label class="f" for="mail">Ton e-mail <small>(pour te prévenir si ton jeu est choisi, jamais affiché)</small></label>
 <input type="email" id="mail" name="email" required autocomplete="email">
