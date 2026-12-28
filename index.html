@@ -69,6 +69,13 @@ button{font:inherit;cursor:pointer}
 
 <style>
 #comment{padding:10px 0 20px}
+#partage{padding:10px 0 30px}
+.share{display:flex;gap:28px;align-items:center;justify-content:space-between;background:var(--nv2,#16223A);border:3px solid var(--ye);border-radius:24px;padding:26px 28px;box-shadow:0 8px 0 rgba(0,0,0,.3)}
+.share h2{margin:14px 0 8px}
+.share p{color:var(--mut,#A9B3C8);margin:0 0 18px;max-width:34em}
+.lockic{flex:none;width:120px;height:120px;border-radius:50%;background:#0A0F1A;display:grid;place-items:center;transform:rotate(-6deg)}
+@media(max-width:600px){.share{flex-direction:column-reverse;align-items:flex-start}.lockic{width:84px;height:84px}}
+
 #comment ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 #comment li{display:flex;gap:16px;align-items:center;background:var(--cr);color:var(--ink);border:4px solid var(--ye);border-radius:20px;padding:16px 18px}
 #comment b{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--ye);font-family:Anton,sans-serif;font-weight:400;font-size:26px}
@@ -210,6 +217,8 @@ footer p{margin:0;color:var(--mut)}
 .book .btn{min-height:44px}
 @media(max-width:480px){.book{grid-template-columns:minmax(0,1fr)}.book img{max-width:200px}}
 </style>
+<section id="partage"><div class="wrap"><div class="share"><div><span class="stamp" style="background:#E8553D;color:#fff">Bientôt</span><h2>LE JEU <span style="color:var(--ye)">PARTAGÉ</span></h2><p>Chaque semaine, un jeu proposé par un abonné devient une vidéo Plan de Jeux, avec son nom. Tu as un jeu qui marche à tous les coups ? Prépare-le !</p><a class="btn" href="/jeu-partage.html">Découvrir</a></div><div class="lockic" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFC83D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div></div></div></section>
+
 <section id="livres"><div class="wrap">
 <h2 class="big">Les <span class="y">livres</span></h2>
 <p class="intro">Imaginés par Clément H., animateur et créateur de Plan de Jeux.</p>
